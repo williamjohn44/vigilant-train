@@ -1,0 +1,14 @@
+
+{
+  "name": "pixabay-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.12.1",
+    "express": "^4.21.2",
+    "zod": "^3.25.76"
+  }
+}

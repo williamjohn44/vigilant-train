@@ -219,7 +219,7 @@ function createMcpServer() {
         wavPath,
         {
           response_format: "verbose_json",
-          timestamp_granularities: "segment",
+          "timestamp_granularities[]": ["segment"],
           ...(language ? { language } : {}),
         }
       );

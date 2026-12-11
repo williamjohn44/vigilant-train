@@ -88,9 +88,18 @@ async function callGroqAudioEndpoint(endpointUrl, audioPath, extraFields = {}) {
   const blob = new Blob([fileBuffer], { type: "audio/wav" });
   const form = new FormData();
   form.append("file", blob, path.basename(audioPath));
-  form.append("model", "whisper-large-v3-turbo");
+
+  const isTranslation = endpointUrl.includes("/translations");
+  const modelName = isTranslation ? "whisper-large-v3" : "whisper-large-v3-turbo";
+  form.append("model", modelName);
+
   for (const [key, val] of Object.entries(extraFields)) {
-    if (val !== undefined && val !== null && val !== "") {
+    if (val === undefined || val === null || val === "") continue;
+    if (Array.isArray(val)) {
+      for (const item of val) {
+        form.append(key, String(item));
+      }
+    } else {
       form.append(key, String(val));
     }
   }
@@ -570,4 +579,3 @@ app.all("/mcp", async (req, res) => {
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Vigilant Train MCP server listening on port ${PORT} using ${DATA_DIR}`);
 });
-            
